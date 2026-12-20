@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Create a Git commit using the Conventional Commits format after inspecting the working tree. Does NOT push. Use when the user asks to commit, stage, prepare a commit message, or follow a git commit convention (without pushing). For commit + push, use the git-push skill instead.
+description: Create a Git commit using the Conventional Commits format after inspecting the working tree. Does NOT push. Use when the user asks to commit, stage, prepare a commit message, or follow a git commit convention (without pushing).
 ---
 
 # git-commit
