@@ -44,7 +44,7 @@ export FZF_TMUX_OPTS="-p 60%,60%"  # popup width,height
 
 # v: pick a file with fzf and open it in nvim
 function v() {
-    nvim $(fzf)
+    nvim $(fzf --tmux 60%,60%)
 }
 
 # History file for zsh
