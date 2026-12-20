@@ -1,0 +1,60 @@
+---
+name: git-commit
+description: Create a Git commit using the Conventional Commits format after inspecting the working tree. Does NOT push. Use when the user asks to commit, stage, prepare a commit message, or follow a git commit convention (without pushing). For commit + push, use the git-push skill instead.
+---
+
+# git-commit
+
+Create a single well-formed Git commit following the [Conventional Commits](https://www.conventionalcommits.org/) spec. Do not push.
+
+## Steps
+
+1. Run these in parallel:
+   - `git status` (no `-uall` flag)
+   - `git diff` (staged + unstaged)
+   - `git log -n 10 --oneline` (match repo's commit style)
+
+2. Analyze changes and pick:
+   - **type**: `feat` | `fix` | `docs` | `style` | `refactor` | `perf` | `test` | `build` | `ci` | `chore` | `revert`
+   - **scope** (optional): component or area in parentheses, e.g. `feat(auth):`
+   - **subject**: imperative mood, lowercase, no trailing period, <=72 chars
+   - **body** (optional): explain *why*, not *what*. Wrap at 72.
+   - **footer** (optional): `BREAKING CHANGE:` note, or issue refs like `Closes #123`
+
+3. Safety checks before staging:
+   - Skip files that may contain secrets (`.env`, `credentials.json`, `*.pem`, `.claude/settings.local.json`). Warn the user if they explicitly ask to commit them.
+   - Prefer `git add <explicit paths>` over `git add -A` / `git add .`.
+   - After staging, re-run `git status` and visually confirm nothing unexpected slipped in.
+
+4. Commit using HEREDOC for clean formatting:
+
+   ```bash
+   git commit -m "$(cat <<'EOF'
+   <type>(<scope>): <subject>
+
+   <body>
+
+   <footer>
+   Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
+   EOF
+   )"
+   ```
+
+5. Run `git status` after commit to verify success.
+
+6. **Do not push.** If the commit succeeds, print the short SHA + subject line.
+
+## Rules
+
+- NEVER amend an existing commit unless the user explicitly asks (`--amend`).
+- NEVER use `--no-verify` or skip hooks unless the user explicitly asks.
+- If a pre-commit hook fails: fix the underlying issue, re-stage, create a NEW commit (do not amend - the failed commit never happened).
+- NEVER update `git config`.
+- If there are no changes, say so and exit - do not create an empty commit.
+
+## Examples
+
+- `feat(parser): add support for YAML frontmatter`
+- `fix(auth): handle expired refresh tokens`
+- `docs: add PDCA note-taking guide`
+- `refactor(api)!: rename /users endpoint to /accounts` (the `!` marks a breaking change)
