@@ -40,7 +40,7 @@ unset fzf_opts
 
 # Per-widget overrides: history search layout, tmux popup
 export FZF_CTRL_R_OPTS="--reverse"
-export FZF_TMUX_OPTS="-p"
+export FZF_TMUX_OPTS="-p 60%,60%"  # popup width,height
 
 # v: pick a file with fzf and open it in nvim
 function v() {
