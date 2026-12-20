@@ -59,6 +59,8 @@ function git_push() {
 }
 
 alias gp=git_push
+alias gs="git status"
+alias gl='git log --graph --name-status --pretty=format:"%C(red)%h %C(reset)(%cd) %C(green)%an %Creset%s %C(yellow)%d%Creset" --date=relative'
 alias v=open_nvim
 
 # History file for zsh
@@ -73,4 +75,3 @@ setopt SHARE_HISTORY
 
 # Activate tools installed by mise
 eval "$(mise activate zsh)"
-
