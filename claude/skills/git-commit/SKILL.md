@@ -35,10 +35,12 @@ Create a single well-formed Git commit following the [Conventional Commits](http
    <body>
 
    <footer>
-   Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
+   <attribution>
    EOF
    )"
    ```
+
+   `<attribution>`: use the commit attribution line Claude Code provides in its system context (e.g. `Co-Authored-By: Claude <Model> <noreply@anthropic.com>`), verbatim. If none is provided, write `Co-Authored-By: Claude <your current model name> <noreply@anthropic.com>`. Never hardcode a model name.
 
 5. Run `git status` after commit to verify success.
 
