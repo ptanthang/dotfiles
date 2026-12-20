@@ -42,10 +42,24 @@ unset fzf_opts
 export FZF_CTRL_R_OPTS="--reverse"
 export FZF_TMUX_OPTS="-p 60%,60%"  # popup width,height
 
-# v: pick a file with fzf and open it in nvim
-function v() {
-    nvim $(fzf --tmux 60%,60%)
+# v: open given files in nvim, or pick one with fzf if none given
+function open_nvim() {
+    if [[ $# -gt 0 ]]; then
+        nvim "$@"
+    else
+        nvim $(fzf --tmux 60%,60%)
+    fi
 }
+
+function git_push() {
+  local current_branch
+  current_branch=$(git rev-parse --abbrev-ref HEAD)
+
+  git push origin -u $current_branch
+}
+
+alias gp=git_push
+alias v=open_nvim
 
 # History file for zsh
 HISTFILE=~/.zsh_history
@@ -59,3 +73,4 @@ setopt SHARE_HISTORY
 
 # Activate tools installed by mise
 eval "$(mise activate zsh)"
+
