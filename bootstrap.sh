@@ -46,6 +46,7 @@ link() {
 CLAUDE_ITEMS=(CLAUDE.md settings.json hooks skills)
 
 link "$DOTFILES_DIR/nvim"       "$HOME/.config/nvim"
+link "$DOTFILES_DIR/ghostty"    "$HOME/.config/ghostty"
 link "$DOTFILES_DIR/.zshrc"     "$HOME/.zshrc"
 link "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
 for item in "${CLAUDE_ITEMS[@]}"; do

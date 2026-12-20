@@ -1,0 +1,27 @@
+theme = noctalia
+
+font-family = FantasqueSansM Nerd Font
+font-size = 14
+
+# Glass look (see niri/noctalia/glass.kdl). The blur comes from niri's window
+# rule, which also carries the terminal-only "calm" settings (xray, muted
+# saturation). Ghostty's own background-blur stays off so there is one source
+# of blur, not two. Set opacity back to 1.0 for the flat look.
+background-opacity = 1
+# Also make cells with an explicit background colour translucent. Without it
+# anything that paints its own background (nvim, herdr's panes) shows up as an
+# opaque slab inside the glass.
+background-opacity-cells = true
+background-blur = false
+
+clipboard-read = allow
+clipboard-write = allow
+
+confirm-close-surface = false
+
+keybind = ctrl+plus=increase_font_size:1
+keybind = ctrl+equal=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+zero=reset_font_size
+
+shell-integration-features = cursor,no-sudo,title,ssh-env,ssh-terminfo,path
