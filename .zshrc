@@ -75,3 +75,4 @@ setopt SHARE_HISTORY
 
 # Activate tools installed by mise
 eval "$(mise activate zsh)"
+eval "$(zoxide init zsh)"
