@@ -1,5 +1,5 @@
 # Prompt: current dir, then a dot colored by last exit status (green ok, red error)
-export PS1="%F{yellow}%~%f %(?.%F{green}.%F{red})●%f "
+export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
 
 # fzf: key bindings (Ctrl-T files, Ctrl-R history, Alt-C cd) and fuzzy completion
 source <(fzf --zsh)
@@ -62,6 +62,7 @@ alias gp=git_push
 alias gs="git status"
 alias gl='git log --graph --name-status --pretty=format:"%C(red)%h %C(reset)(%cd) %C(green)%an %Creset%s %C(yellow)%d%Creset" --date=relative'
 alias v=open_nvim
+alias ls="ls --color"
 
 # History file for zsh
 HISTFILE=~/.zsh_history
