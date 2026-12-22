@@ -281,6 +281,7 @@ local LSP_SERVERS = {
 	bashls = {},
 	clangd = {},
 	rust_analyzer = {},
+	terraform = {},
 }
 
 local FORMATTERS = { "stylua" }
