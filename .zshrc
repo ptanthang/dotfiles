@@ -1,3 +1,20 @@
+# Set the directory we want to store zinit and plugins
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+
+# Download Zinit, if it's not there yet
+if [ ! -d "$ZINIT_HOME" ]; then
+   mkdir -p "$(dirname $ZINIT_HOME)"
+   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+fi
+
+# Source/Load zinit
+source "${ZINIT_HOME}/zinit.zsh"
+
+# Add in zsh plugins
+zinit light zsh-users/zsh-syntax-highlighting
+zinit light zsh-users/zsh-completions
+zinit light zsh-users/zsh-autosuggestions
+
 # Prompt: current dir, then a dot colored by last exit status (green ok, red error)
 export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
 
@@ -63,6 +80,7 @@ alias gs="git status"
 alias gl='git log --graph --name-status --pretty=format:"%C(red)%h %C(reset)(%cd) %C(green)%an %Creset%s %C(yellow)%d%Creset" --date=relative'
 alias v=open_nvim
 alias ls="ls --color"
+alias tf="terraform"
 
 # History file for zsh
 HISTFILE=~/.zsh_history
@@ -77,3 +95,6 @@ setopt SHARE_HISTORY
 # Activate tools installed by mise
 eval "$(mise activate zsh)"
 eval "$(zoxide init zsh)"
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
