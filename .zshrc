@@ -95,6 +95,3 @@ setopt SHARE_HISTORY
 # Activate tools installed by mise
 eval "$(mise activate zsh)"
 eval "$(zoxide init zsh)"
-
-# Hermes Agent command
-case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
