@@ -13,6 +13,15 @@ Create a single well-formed Git commit following the [Conventional Commits](http
    - `git status` (no `-uall` flag)
    - `git diff` (staged + unstaged)
    - `git log -n 10 --oneline` (match repo's commit style)
+   - Pre-commit hook check (respects `core.hooksPath`, so covers husky and the pre-commit framework once installed):
+
+     ```bash
+     hook="$(git rev-parse --git-path hooks)/pre-commit"; [ -x "$hook" ] && echo "pre-commit hook: $hook"
+     ```
+
+     Also treat the repo as hooked if any of these exist at the repo root: `.pre-commit-config.yaml`, `.husky/pre-commit`, `lefthook.yml`, `.lefthook.yml`.
+
+   **If a pre-commit hook is configured: suggest-only mode.** Do steps 2-3 analysis but do NOT run `git add` or `git commit`. Instead print the exact `git add <paths>` and `git commit` (HEREDOC, step 4 format) commands for the user to run themselves, each in its own `bash` code block, then stop.
 
 2. Analyze changes and pick:
    - **type**: `feat` | `fix` | `docs` | `style` | `refactor` | `perf` | `test` | `build` | `ci` | `chore` | `revert`
@@ -50,7 +59,8 @@ Create a single well-formed Git commit following the [Conventional Commits](http
 
 - NEVER amend an existing commit unless the user explicitly asks (`--amend`).
 - NEVER use `--no-verify` or skip hooks unless the user explicitly asks.
-- If a pre-commit hook fails: fix the underlying issue, re-stage, create a NEW commit (do not amend - the failed commit never happened).
+- If a pre-commit hook is configured, never stage or commit yourself - suggest the commands (see step 1).
+- If a hook fails on a commit you ran (e.g. commit-msg hook): fix the underlying issue, re-stage, create a NEW commit (do not amend - the failed commit never happened).
 - NEVER update `git config`.
 - If there are no changes, say so and exit - do not create an empty commit.
 
