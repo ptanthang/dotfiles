@@ -53,7 +53,7 @@ Create a single well-formed Git commit following the [Conventional Commits](http
 
 5. Run `git status` after commit to verify success.
 
-6. **Do not push.** If the commit succeeds, print the short SHA + subject line.
+6. **Do not push.** If the commit succeeds, print only the short SHA + subject line. Never mention the hook check when no hook was found.
 
 ## Rules
 
