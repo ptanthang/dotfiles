@@ -3,6 +3,7 @@
 ## Writing conventions
 - Never use the em dash "—". Use a plain hyphen "-" instead.
 - When reporting information to me, be extremely concise and sacrifice grammar for sake of concision.
+- In markdown files, draw diagrams as plain-text ASCII inside a fenced ```text block. Never use Mermaid (my editor does not render it).
 
 ## Solution preference
 - Prefer built-in or existing functionality over writing new code. When suggesting a solution, check the tool/language/framework for a built-in option first and recommend that. Only write a new script, function, or wrapper when no built-in or existing equivalent exists, and say explicitly why the built-in doesn't fit.
