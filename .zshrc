@@ -16,7 +16,16 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
 # Prompt: current dir, then a dot colored by last exit status (green ok, red error)
-export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
+# export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
+
+# af-magic prompt (oh-my-zsh theme via zinit)
+setopt promptsubst
+zstyle ':omz:alpha:lib:git' async-prompt no
+zinit snippet OMZL::spectrum.zsh
+zinit snippet OMZL::git.zsh
+zinit snippet OMZL::prompt_info_functions.zsh
+zinit snippet OMZL::theme-and-appearance.zsh
+zinit snippet OMZT::af-magic
 
 # fzf: key bindings (Ctrl-T files, Ctrl-R history, Alt-C cd) and fuzzy completion
 source <(fzf --zsh)
@@ -59,6 +68,10 @@ unset fzf_opts
 export FZF_CTRL_R_OPTS="--reverse"
 export FZF_TMUX_OPTS="-p 60%,60%"  # popup width,height
 
+function thanos(){
+    kill -9 $(lsof -t -i:$1)
+}
+
 # v: open given files in nvim, or pick one with fzf if none given
 function open_nvim() {
     if [[ $# -gt 0 ]]; then
@@ -80,6 +93,7 @@ alias gs="git status"
 alias gl='git log --graph --name-status --pretty=format:"%C(red)%h %C(reset)(%cd) %C(green)%an %Creset%s %C(yellow)%d%Creset" --date=relative'
 alias v=open_nvim
 alias ls="ls --color"
+alias g="git"
 alias tf="terraform"
 
 # History file for zsh
