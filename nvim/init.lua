@@ -11,7 +11,7 @@ local opt = vim.opt
 opt.number = true
 opt.relativenumber = true
 opt.showcmd = false
-opt.cursorline = true
+opt.cursorline = false
 opt.wrap = true
 opt.scrolloff = 4
 opt.termguicolors = true
@@ -32,18 +32,18 @@ opt.clipboard = "unnamedplus"
 -- ============================================================================
 -- Clipboard (OSC 52)
 -- ============================================================================
-local osc52 = require("vim.ui.clipboard.osc52")
-vim.g.clipboard = {
-	name = "OSC 52",
-	copy = {
-		["+"] = osc52.copy("+"),
-		["*"] = osc52.copy("*"),
-	},
-	paste = {
-		["+"] = osc52.paste("+"),
-		["*"] = osc52.paste("*"),
-	},
-}
+-- local osc52 = require("vim.ui.clipboard.osc52")
+-- vim.g.clipboard = {
+-- 	name = "OSC 52",
+-- 	copy = {
+-- 		["+"] = osc52.copy("+"),
+-- 		["*"] = osc52.copy("*"),
+-- 	},
+-- 	paste = {
+-- 		["+"] = osc52.paste("+"),
+-- 		["*"] = osc52.paste("*"),
+-- 	},
+-- }
 
 -- ============================================================================
 -- Diagnostics
@@ -188,8 +188,8 @@ require("telescope").setup({
 	},
 })
 
-km("n", "<leader>ff", telescope_builtin.find_files)
-km("n", "<leader>fg", telescope_builtin.live_grep)
+km("n", "<C-p>", telescope_builtin.find_files)
+km("n", "<C-g>", telescope_builtin.live_grep)
 km("n", "<leader>fb", telescope_builtin.buffers)
 km("n", "<leader>fs", telescope_builtin.resume)
 
