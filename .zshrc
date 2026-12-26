@@ -72,15 +72,6 @@ function thanos(){
     kill -9 $(lsof -t -i:$1)
 }
 
-# v: open given files in nvim, or pick one with fzf if none given
-function open_nvim() {
-    if [[ $# -gt 0 ]]; then
-        nvim "$@"
-    else
-        nvim $(fzf --tmux 60%,60%)
-    fi
-}
-
 function git_push() {
   local current_branch
   current_branch=$(git rev-parse --abbrev-ref HEAD)
@@ -91,7 +82,7 @@ function git_push() {
 alias gp=git_push
 alias gs="git status"
 alias gl='git log --graph --name-status --pretty=format:"%C(red)%h %C(reset)(%cd) %C(green)%an %Creset%s %C(yellow)%d%Creset" --date=relative'
-alias v=open_nvim
+alias v='nvim'
 alias ls="ls --color"
 alias g="git"
 alias tf="terraform"

@@ -16,10 +16,10 @@ Create a single well-formed Git commit following the [Conventional Commits](http
    - Pre-commit hook check (respects `core.hooksPath`, so covers husky and the pre-commit framework once installed):
 
      ```bash
-     hook="$(git rev-parse --git-path hooks)/pre-commit"; [ -x "$hook" ] && echo "pre-commit hook: $hook"
+     hook="$(git rev-parse --git-path hooks)/pre-commit"; [ -x "$hook" ] && echo "pre-commit hook: $hook"; for f in .pre-commit-config.yaml .husky/pre-commit lefthook.yml .lefthook.yml; do [ -e "$f" ] && echo "hook config: $f"; done; true
      ```
 
-     Also treat the repo as hooked if any of these exist at the repo root: `.pre-commit-config.yaml`, `.husky/pre-commit`, `lefthook.yml`, `.lefthook.yml`.
+     Any output line means the repo is hooked. The trailing `true` keeps the exit code 0 when nothing is found. Run each step-1 command as its own call; don't chain them with `&&`.
 
    **If a pre-commit hook is configured: suggest-only mode.** Do steps 2-3 analysis but do NOT run `git add` or `git commit`. Instead print the exact `git add <paths>` and `git commit` (HEREDOC, step 4 format) commands for the user to run themselves, each in its own `bash` code block, then stop.
 

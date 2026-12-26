@@ -15,6 +15,7 @@ opt.cursorline = false
 opt.wrap = true
 opt.scrolloff = 4
 opt.termguicolors = true
+opt.ignorecase = true
 
 opt.expandtab = true
 opt.shiftwidth = 2
@@ -282,6 +283,7 @@ local LSP_SERVERS = {
 	clangd = {},
 	rust_analyzer = {},
 	terraform = {},
+	gopls = {},
 }
 
 local FORMATTERS = { "stylua" }
