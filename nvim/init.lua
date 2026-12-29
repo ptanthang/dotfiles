@@ -159,8 +159,8 @@ require("telescope").setup({
 		layout_config = {
 			prompt_position = "top",
 			preview_width = 0.5,
-			width = 0.95,
-			height = 0.9,
+			width = 0.8,
+			height = 0.6,
 		},
 		sorting_strategy = "ascending",
 		file_ignore_patterns = { "^%.git/" },
@@ -284,6 +284,7 @@ local LSP_SERVERS = {
 	rust_analyzer = {},
 	terraform = {},
 	gopls = {},
+	vtsls = {},
 }
 
 local FORMATTERS = { "stylua" }
