@@ -43,7 +43,7 @@ link() {
     log info "linked $dest -> $src"
 }
 
-CLAUDE_ITEMS=(CLAUDE.md settings.json hooks skills)
+CLAUDE_ITEMS=(CLAUDE.md settings.json hooks skills commands)
 
 link "$DOTFILES_DIR/nvim"       "$HOME/.config/nvim"
 link "$DOTFILES_DIR/ghostty"    "$HOME/.config/ghostty"
