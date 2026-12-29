@@ -16,16 +16,7 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
 # Prompt: current dir, then a dot colored by last exit status (green ok, red error)
-# export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
-
-# af-magic prompt (oh-my-zsh theme via zinit)
-setopt promptsubst
-zstyle ':omz:alpha:lib:git' async-prompt no
-zinit snippet OMZL::spectrum.zsh
-zinit snippet OMZL::git.zsh
-zinit snippet OMZL::prompt_info_functions.zsh
-zinit snippet OMZL::theme-and-appearance.zsh
-zinit snippet OMZT::af-magic
+export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
 
 # fzf: key bindings (Ctrl-T files, Ctrl-R history, Alt-C cd) and fuzzy completion
 source <(fzf --zsh)
