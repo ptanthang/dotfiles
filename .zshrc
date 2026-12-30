@@ -59,6 +59,11 @@ unset fzf_opts
 export FZF_CTRL_R_OPTS="--reverse"
 export FZF_TMUX_OPTS="-p 60%,60%"  # popup width,height
 
+# K8s
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+export KUBECONFIG=~/.kube/homelab-k3s.yaml
+export EDITOR="nvim"
+
 function thanos(){
     kill -9 $(lsof -t -i:$1)
 }
@@ -77,6 +82,7 @@ alias v='nvim'
 alias ls="ls --color"
 alias g="git"
 alias tf="terraform"
+alias k="kubectl"
 
 # History file for zsh
 HISTFILE=~/.zsh_history
