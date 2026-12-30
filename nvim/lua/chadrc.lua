@@ -3,7 +3,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "everforest",
+	theme = "catppuccin",
 }
 
 M.ui = {
