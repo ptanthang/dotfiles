@@ -15,6 +15,9 @@ zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
+autoload -Uz compinit && compinit
+source <(kubectl completion zsh)
+
 # Prompt: current dir, then a dot colored by last exit status (green ok, red error)
 export PS1="%F{white}%~%f %(?.%F{white}.%F{red})●%f "
 
