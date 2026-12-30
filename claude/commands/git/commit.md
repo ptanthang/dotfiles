@@ -26,14 +26,18 @@ User input (optional): $ARGUMENTS
 6. Run `git diff --cached --stat` and `git diff --cached` to verify that the
    staged content is exactly what you intend to commit.
 7. Determine the commit type:
-   - `feat` - new functionality
-   - `fix` - bug fix
-   - `refactor` - code restructuring without behavior change
-   - `docs` - documentation only
-   - `test` - adding or updating tests
-   - `chore` - build, CI, dependencies
-   - `perf` - performance improvement
-   - `style` - formatting, whitespace
+   - `feat`: Add, change or remove a feature in the API, UI or IaC
+      (including backups, monitoring and recovery)
+   - `fix`: Fix a bug in the API, UI or IaC
+   - `refactor`: Restructure code without changing behavior
+   - `perf`: A refactor that specifically improves performance
+   - `style`: Formatting only (whitespace, semicolons); no behavior change
+   - `test`: Add or correct tests
+   - `docs`: Change documentation only
+   - `build`: Change build tools, dependencies, project version,
+      CI/CD pipelines or deployment scripts
+   - `revert`: Undo an earlier commit
+   - `chore`: Other maintenance (`.gitignore`, bump version from base OS docker image,...)
 8. Identify the scope from the most affected module/directory.
 9. Write the message, then show me the staged files, any skipped files (with the
    reason) and the message. Wait for my approval before running `git commit`.
