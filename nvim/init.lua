@@ -132,6 +132,7 @@ vim.pack.add({
 	gh("lewis6991/gitsigns.nvim"),
 	gh("windwp/nvim-autopairs"),
 	gh("stevearc/conform.nvim"),
+	gh("esmuellert/codediff.nvim"),
 })
 
 -- ============================================================================
@@ -447,6 +448,17 @@ require("conform").setup({
 })
 
 vim.o.formatexpr = "v:lua.require('conform').formatexpr()"
+
+-- ============================================================================
+-- Code diff
+-- ============================================================================
+require("codediff").setup({
+	explorer = {
+		auto_open_on_cursor = true,
+	},
+})
+
+km("n", "<C-S-d>", "<cmd>CodeDiff<cr>", "Code diff")
 
 -- ============================================================================
 -- Claude Code (local module)
