@@ -15,6 +15,8 @@ zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 
+bindkey -e
+
 autoload -Uz compinit && compinit
 source <(kubectl completion zsh)
 
